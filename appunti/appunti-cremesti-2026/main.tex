@@ -50,18 +50,55 @@
 }
 
 
-\title{Fenomeni ondulatori}
-\author{Francesco Cremesti\\[1.5ex]
-  \normalsize Appunti basati sul corso tenuto dal Prof.\ Lorenzo Rinaldi\\
-  \normalsize Corso di Laurea in Fisica, Alma Mater Studiorum -- Università di Bologna}
-\date{Marzo 2026}
+% FRONTESPIZIO
+\usepackage{tikz}
+\usetikzlibrary{fadings}
+\tikzfading[name=sfumatura, top color=transparent!100, bottom color=transparent!0]
+\definecolor{blunotte}{HTML}{0E2A47}
+\definecolor{acqua}{HTML}{1F8A8A}
+\hypersetup{pdftitle={Fenomeni ondulatori}, pdfauthor={Francesco Cremesti}}
 
 \begin{document}
 
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  % --- fotografia in alto, a tutta larghezza
+  \begin{scope}
+    \clip (current page.north west) rectangle ([yshift=-0.60\paperheight]current page.north east);
+    \node[inner sep=0] at ([yshift=-0.30\paperheight]current page.north)
+      {\includegraphics[width=\paperwidth]{onde.jpg}};
+  \end{scope}
+  % --- sfumatura dalla foto alla fascia blu
+  \fill[blunotte, path fading=sfumatura]
+    ([yshift=-0.40\paperheight]current page.north west) rectangle ([yshift=-0.605\paperheight]current page.north east);
+  % --- fascia blu con il titolo
+  \fill[blunotte]
+    ([yshift=-0.60\paperheight]current page.north west) rectangle ([yshift=-0.75\paperheight]current page.north east);
+  \node[anchor=south, text=white, font=\sffamily\bfseries\fontsize{40}{46}\selectfont]
+    at ([yshift=-0.655\paperheight]current page.north) {Fenomeni ondulatori};
+  \node[anchor=north, text=white!80!acqua, font=\sffamily\large]
+    at ([yshift=-0.665\paperheight]current page.north)
+    {Oscillazioni \,$\cdot$\, onde elastiche e sonore \,$\cdot$\, onde elettromagnetiche \,$\cdot$\, ottica};
+  % onda sottile sotto il sottotitolo
+  \draw[acqua!70!white, line width=1pt, domain=-6:6, samples=200, smooth]
+    plot ([xshift=\x cm, yshift={-0.715\paperheight + 0.18*sin(\x*120)*1cm}]current page.north);
+  % --- parte bianca: autore e corso
+  \node[anchor=north, align=center, text=blunotte]
+    at ([yshift=-0.785\paperheight]current page.north)
+    {{\sffamily\Large\bfseries Francesco Cremesti}\\[2.2ex]
+     {\normalsize Appunti basati sul corso tenuto dal Prof.\ Lorenzo Rinaldi}\\[0.6ex]
+     {\normalsize Corso di Laurea in Fisica}\\[0.6ex]
+     {\normalsize Alma Mater Studiorum -- Università di Bologna}\\[2ex]
+     {\sffamily\small\color{acqua} Giugno 2026}};
+  % --- onde sovrapposte in fondo alla pagina
+  \foreach \k/\a/\o in {1/0.25/35, 1.6/0.18/25, 2.3/0.12/18}{
+    \draw[acqua, opacity=\o/100, line width=0.9pt, domain=-10.5:10.5, samples=250, smooth]
+      plot ([xshift=\x cm, yshift={1.4cm + \a*sin(\x*\k*60)*1cm}]current page.south);
+  }
+\end{tikzpicture}
+\end{titlepage}
 
 
-\maketitle
-\newpage
 \tableofcontents
 
 \newpage
